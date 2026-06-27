@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - DPS School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>DPS School</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="student-dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="fees.html" class="nav-link">Fees</a></li>
+                <li><a href="attendance.html" class="nav-link active">Attendance</a></li>
+                <li><a href="#" class="nav-link logout-btn" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Attendance Page -->
+    <div class="page-container">
+        <div class="container">
+            <div class="page-header">
+                <h1>Attendance Record</h1>
+                <p>Track your attendance throughout the year</p>
+            </div>
+
+            <div class="attendance-content">
+                <!-- Attendance Summary -->
+                <div class="attendance-summary">
+                    <div class="summary-card attendance-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Present</h3>
+                        <p class="count" id="presentCount">45</p>
+                        <p class="label">Days</p>
+                    </div>
+                    <div class="summary-card absence-card">
+                        <i class="fas fa-times-circle"></i>
+                        <h3>Absent</h3>
+                        <p class="count" id="absentCount">5</p>
+                        <p class="label">Days</p>
+                    </div>
+                    <div class="summary-card leave-card">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>Leave</h3>
+                        <p class="count" id="leaveCount">3</p>
+                        <p class="label">Days</p>
+                    </div>
+                    <div class="summary-card percentage-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Percentage</h3>
+                        <p class="count" id="percentage">90%</p>
+                        <p class="label">Attendance</p>
+                    </div>
+                </div>
+
+                <!-- Attendance Chart -->
+                <div class="attendance-chart">
+                    <h2>Monthly Attendance Chart</h2>
+                    <canvas id="attendanceCanvas"></canvas>
+                </div>
+
+                <!-- Attendance Records -->
+                <div class="attendance-records">
+                    <h2>Detailed Attendance Records</h2>
+                    <div class="month-selector">
+                        <select id="monthSelect" onchange="filterAttendance()">
+                            <option value="">All Months</option>
+                            <option value="jan">January</option>
+                            <option value="feb">February</option>
+                            <option value="mar">March</option>
+                            <option value="apr">April</option>
+                            <option value="may">May</option>
+                            <option value="jun">June</option>
+                            <option value="jul">July</option>
+                            <option value="aug">August</option>
+                            <option value="sep">September</option>
+                            <option value="oct">October</option>
+                            <option value="nov">November</option>
+                            <option value="dec">December</option>
+                        </select>
+                    </div>
+                    <div class="attendance-table-wrapper">
+                        <table class="attendance-table" id="attendanceTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Day</th>
+                                    <th>Status</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Table rows will be added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DPS School</h4>
+                    <p>Empowering students for a brighter future.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="attendance.html">Attendance</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/attendance.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

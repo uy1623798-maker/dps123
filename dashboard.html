@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DPS School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>DPS School</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="student-dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                <li><a href="fees.html" class="nav-link">Fees</a></li>
+                <li><a href="attendance.html" class="nav-link">Attendance</a></li>
+                <li><a href="#" class="nav-link logout-btn" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 id="userName">John Doe</h3>
+                <p id="userRoll">Roll: 2024001</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active">
+                    <i class="fas fa-th-large"></i> Overview
+                </a>
+                <a href="gallery.html" class="nav-item">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+                <a href="teachers.html" class="nav-item">
+                    <i class="fas fa-chalkboard-user"></i> Teachers
+                </a>
+                <a href="fees.html" class="nav-item">
+                    <i class="fas fa-credit-card"></i> Pay Fees
+                </a>
+                <a href="attendance.html" class="nav-item">
+                    <i class="fas fa-clipboard-list"></i> Attendance
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1>Welcome Back, <span id="welcomeName">John</span>!</h1>
+                <p>Stay updated with your school activities</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <section class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon attendance">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Attendance</h3>
+                    <p class="stat-value">90%</p>
+                    <small>Current Month</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon fees">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Fee Status</h3>
+                    <p class="stat-value">₹25K</p>
+                    <small>Pending</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon grades">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>GPA</h3>
+                    <p class="stat-value">3.8</p>
+                    <small>Out of 4.0</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon activities">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Activities</h3>
+                    <p class="stat-value">5</p>
+                    <small>This Semester</small>
+                </div>
+            </section>
+
+            <!-- Recent Updates -->
+            <section class="recent-updates">
+                <h2>Recent Updates</h2>
+                <div class="updates-list">
+                    <div class="update-item">
+                        <div class="update-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="update-content">
+                            <h4>New Assignment Posted</h4>
+                            <p>Mathematics - Chapter 5: Quadratic Equations</p>
+                            <small>2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="update-item">
+                        <div class="update-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="update-content">
+                            <h4>Exam Schedule Released</h4>
+                            <p>Mid-term exams start from 15th February</p>
+                            <small>1 day ago</small>
+                        </div>
+                    </div>
+                    <div class="update-item">
+                        <div class="update-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="update-content">
+                            <h4>Annual Sports Day</h4>
+                            <p>Register for your favorite sport event</p>
+                            <small>3 days ago</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <a href="gallery.html" class="action-btn">
+                        <i class="fas fa-images"></i>
+                        <span>View Gallery</span>
+                    </a>
+                    <a href="fees.html" class="action-btn">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Pay Fees</span>
+                    </a>
+                    <a href="attendance.html" class="action-btn">
+                        <i class="fas fa-check-square"></i>
+                        <span>Check Attendance</span>
+                    </a>
+                    <a href="teachers.html" class="action-btn">
+                        <i class="fas fa-video"></i>
+                        <span>Watch Videos</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 DPS School. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

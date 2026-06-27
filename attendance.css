@@ -1,0 +1,270 @@
+.page-container {
+    min-height: calc(100vh - 200px);
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: slideUp 0.6s ease;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.attendance-content {
+    animation: fadeIn 0.6s ease;
+}
+
+/* Attendance Summary */
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border-top: 4px solid var(--primary-color);
+}
+
+.summary-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.summary-card i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.attendance-card i {
+    color: #10b981;
+}
+
+.attendance-card {
+    border-top-color: #10b981;
+}
+
+.absence-card i {
+    color: #ef4444;
+}
+
+.absence-card {
+    border-top-color: #ef4444;
+}
+
+.leave-card i {
+    color: #f59e0b;
+}
+
+.leave-card {
+    border-top-color: #f59e0b;
+}
+
+.percentage-card i {
+    color: var(--primary-color);
+}
+
+.percentage-card {
+    border-top-color: var(--primary-color);
+}
+
+.summary-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.summary-card .count {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.summary-card .label {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* Attendance Chart */
+.attendance-chart {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    animation: slideUp 0.6s ease;
+    animation-delay: 0.1s;
+}
+
+.attendance-chart h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.attendance-chart canvas {
+    max-height: 300px;
+}
+
+/* Attendance Records */
+.attendance-records {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.6s ease;
+    animation-delay: 0.2s;
+}
+
+.attendance-records h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.month-selector {
+    margin-bottom: 1.5rem;
+}
+
+.month-selector select {
+    padding: 0.8rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.month-selector select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Attendance Table */
+.attendance-table-wrapper {
+    overflow-x: auto;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.attendance-table thead {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+}
+
+.attendance-table th,
+.attendance-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.attendance-table th {
+    font-weight: 600;
+}
+
+.attendance-table tbody tr:hover {
+    background: var(--light-bg);
+}
+
+.attendance-table tbody tr:nth-child(even) {
+    background: rgba(37, 99, 235, 0.02);
+}
+
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-present {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.status-absent {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.status-leave {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.status-holiday {
+    background: rgba(100, 116, 139, 0.1);
+    color: #64748b;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .attendance-summary {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .summary-card {
+        padding: 1.5rem;
+    }
+
+    .summary-card .count {
+        font-size: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .attendance-table {
+        font-size: 0.9rem;
+    }
+
+    .attendance-table th,
+    .attendance-table td {
+        padding: 0.7rem;
+    }
+}
